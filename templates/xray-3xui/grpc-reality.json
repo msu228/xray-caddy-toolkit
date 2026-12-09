@@ -1,0 +1,58 @@
+{
+  "listen": "192.0.2.10",
+  "port": 443,
+  "protocol": "vless",
+  "tag": "grpc-reality",
+  "settings": {
+    "decryption": "mlkem768x25519plus.random.YOUR_GENERATED_KEY",
+    "encryption": "mlkem768x25519plus.random.YOUR_GENERATED_KEY"
+  },
+  "sniffing": {
+    "enabled": true,
+    "destOverride": [
+      "http",
+      "tls",
+      "quic"
+    ]
+  },
+  "streamSettings": {
+    "network": "grpc",
+    "grpcSettings": {
+      "serviceName": "",
+      "authority": "",
+      "multiMode": false
+    },
+    "security": "reality",
+    "realitySettings": {
+      "show": false,
+      "xver": 0,
+      "target": "example.com:443",
+      "serverNames": [
+        "example.com"
+      ],
+      "privateKey": "YOUR_GENERATED_KEY",
+      "minClientVer": "",
+      "maxClientVer": "",
+      "maxTimediff": 0,
+      "shortIds": [],
+      "mldsa65Seed": "",
+      "limitFallbackUpload": {
+        "afterBytes": 0,
+        "bytesPerSec": 0,
+        "burstBytesPerSec": 0
+      },
+      "limitFallbackDownload": {
+        "afterBytes": 0,
+        "bytesPerSec": 0,
+        "burstBytesPerSec": 0
+      },
+      "settings": {
+        "publicKey": "YOUR_GENERATED_KEY",
+        "fingerprint": "safari",
+        "serverName": "",
+        "spiderX": "/",
+        "mldsa65Verify": ""
+      }
+    }
+  }
+}

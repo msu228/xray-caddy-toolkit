@@ -1,0 +1,4 @@
+inventory/hosts.yml
+*.env
+*.log
+*.retry

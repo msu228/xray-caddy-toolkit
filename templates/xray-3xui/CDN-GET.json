@@ -1,0 +1,97 @@
+{
+  "listen": "127.0.0.1",
+  "port": 1488,
+  "protocol": "vless",
+  "tag": "CDN-GET",
+  "settings": {
+    "decryption": "mlkem768x25519plus.random.YOUR_GENERATED_KEY",
+    "encryption": "mlkem768x25519plus.random.YOUR_GENERATED_KEY"
+  },
+  "sniffing": {
+    "enabled": true,
+    "destOverride": [
+      "http",
+      "tls",
+      "quic"
+    ]
+  },
+  "streamSettings": {
+    "network": "xhttp",
+    "xhttpSettings": {
+      "path": "/api/lib/stream",
+      "host": "",
+      "mode": "packet-up",
+      "xPaddingBytes": "32-256",
+      "xPaddingObfsMode": true,
+      "xPaddingKey": "hash",
+      "xPaddingHeader": "Meta",
+      "xPaddingPlacement": "cookie",
+      "xPaddingMethod": "tokenish",
+      "sessionIDPlacement": "query",
+      "sessionIDKey": "source",
+      "sessionIDTable": "Base62",
+      "sessionIDLength": "16-32",
+      "seqPlacement": "path",
+      "seqKey": "index",
+      "uplinkDataPlacement": "header",
+      "uplinkDataKey": "Hash",
+      "scMaxEachPostBytes": "2048-4096",
+      "noSSEHeader": false,
+      "scMaxBufferedPosts": 30,
+      "scStreamUpServerSecs": "20-80",
+      "serverMaxHeaderBytes": 16384,
+      "uplinkHTTPMethod": "GET",
+      "headers": {},
+      "scMinPostsIntervalMs": "14-88",
+      "uplinkChunkSize": 0,
+      "noGRPCHeader": false,
+      "xmux": {
+        "maxConcurrency": "",
+        "maxConnections": "3-6",
+        "cMaxReuseTimes": 0,
+        "hMaxRequestTimes": "360-4800",
+        "hMaxReusableSecs": "180-1800",
+        "hKeepAlivePeriod": 30
+      },
+      "enableXmux": true
+    },
+    "security": "none",
+    "finalmask": {
+      "quicParams": {
+        "congestion": "bbr",
+        "debug": false,
+        "maxIdleTimeout": 30,
+        "keepAlivePeriod": 10,
+        "disablePathMTUDiscovery": false,
+        "maxIncomingStreams": 1024,
+        "initStreamReceiveWindow": 8388608,
+        "maxStreamReceiveWindow": 8388608,
+        "initConnectionReceiveWindow": 20971520,
+        "maxConnectionReceiveWindow": 20971520
+      }
+    },
+    "sockopt": {
+      "tcpcongestion": "bbr",
+      "trustedXForwardedFor": [
+        "X-Real-IP"
+      ],
+      "acceptProxyProtocol": false,
+      "tcpFastOpen": false,
+      "mark": 0,
+      "tproxy": "off",
+      "tcpMptcp": false,
+      "penetrate": false,
+      "domainStrategy": "AsIs",
+      "tcpMaxSeg": 0,
+      "dialerProxy": "",
+      "tcpKeepAliveInterval": 0,
+      "tcpKeepAliveIdle": 0,
+      "tcpUserTimeout": 0,
+      "V6Only": false,
+      "tcpWindowClamp": 0,
+      "interface": "",
+      "addressPortStrategy": "none",
+      "customSockopt": []
+    }
+  }
+}

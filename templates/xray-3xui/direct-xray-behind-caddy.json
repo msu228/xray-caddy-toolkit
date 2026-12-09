@@ -1,0 +1,97 @@
+{
+  "listen": "127.0.0.1",
+  "port": 8001,
+  "protocol": "vless",
+  "tag": "direct-xray-behind-caddy",
+  "settings": {
+    "decryption": "none",
+    "encryption": "none"
+  },
+  "sniffing": {
+    "enabled": true,
+    "destOverride": [
+      "http",
+      "tls",
+      "quic"
+    ]
+  },
+  "streamSettings": {
+    "network": "xhttp",
+    "xhttpSettings": {
+      "path": "/xhttp-stream",
+      "host": "",
+      "mode": "auto",
+      "xPaddingBytes": "64-512",
+      "xPaddingObfsMode": true,
+      "xPaddingKey": "padding",
+      "xPaddingHeader": "Referer",
+      "xPaddingPlacement": "cookie",
+      "xPaddingMethod": "tokenish",
+      "sessionIDPlacement": "",
+      "sessionIDKey": "",
+      "sessionIDTable": "",
+      "sessionIDLength": "",
+      "seqPlacement": "header",
+      "seqKey": "",
+      "uplinkDataPlacement": "",
+      "uplinkDataKey": "",
+      "scMaxEachPostBytes": "524288-1048576",
+      "noSSEHeader": false,
+      "scMaxBufferedPosts": 30,
+      "scStreamUpServerSecs": "20-80",
+      "serverMaxHeaderBytes": 0,
+      "uplinkHTTPMethod": "",
+      "headers": {},
+      "scMinPostsIntervalMs": "",
+      "uplinkChunkSize": 0,
+      "noGRPCHeader": false,
+      "xmux": {
+        "maxConcurrency": "",
+        "maxConnections": "1-3",
+        "cMaxReuseTimes": 0,
+        "hMaxRequestTimes": "100-1200",
+        "hMaxReusableSecs": "300-1200",
+        "hKeepAlivePeriod": 0
+      },
+      "enableXmux": true
+    },
+    "security": "none",
+    "finalmask": {
+      "quicParams": {
+        "congestion": "bbr",
+        "debug": false,
+        "maxIdleTimeout": 30,
+        "keepAlivePeriod": 10,
+        "disablePathMTUDiscovery": false,
+        "maxIncomingStreams": 512,
+        "initStreamReceiveWindow": 524288,
+        "maxStreamReceiveWindow": 4194304,
+        "initConnectionReceiveWindow": 1048576,
+        "maxConnectionReceiveWindow": 8388608
+      }
+    },
+    "sockopt": {
+      "tcpcongestion": "bbr",
+      "trustedXForwardedFor": [
+        "X-Real-IP"
+      ],
+      "acceptProxyProtocol": false,
+      "tcpFastOpen": false,
+      "mark": 0,
+      "tproxy": "off",
+      "tcpMptcp": false,
+      "penetrate": false,
+      "domainStrategy": "AsIs",
+      "tcpMaxSeg": 0,
+      "dialerProxy": "",
+      "tcpKeepAliveInterval": 0,
+      "tcpKeepAliveIdle": 0,
+      "tcpUserTimeout": 0,
+      "V6Only": false,
+      "tcpWindowClamp": 0,
+      "interface": "",
+      "addressPortStrategy": "none",
+      "customSockopt": []
+    }
+  }
+}

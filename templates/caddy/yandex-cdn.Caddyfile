@@ -1,0 +1,23 @@
+origin.example.com {
+    header {
+        -Server
+        -Via
+        -X-Powered-By
+    }
+
+    root * /var/www/site
+
+    route {
+        handle /api/lib/stream* {
+            header Cache-Control "no-cache, no-store"
+            reverse_proxy localhost:1488 {
+                header_up X-Real-IP {remote_host}
+                header_up X-Forwarded-For {remote_host}
+            }
+        }
+
+        handle {
+            file_server
+        }
+    }
+}

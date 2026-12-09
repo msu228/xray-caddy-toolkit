@@ -1,0 +1,97 @@
+{
+  "listen": "127.0.0.1",
+  "port": 1488,
+  "protocol": "vless",
+  "tag": "CDN-POST",
+  "settings": {
+    "decryption": "mlkem768x25519plus.xorpub.YOUR_GENERATED_KEY",
+    "encryption": "mlkem768x25519plus.xorpub.YOUR_GENERATED_KEY"
+  },
+  "sniffing": {
+    "enabled": true,
+    "destOverride": [
+      "http",
+      "tls",
+      "quic"
+    ]
+  },
+  "streamSettings": {
+    "network": "xhttp",
+    "xhttpSettings": {
+      "path": "/api/lib/stream",
+      "host": "",
+      "mode": "auto",
+      "xPaddingBytes": "100-1000",
+      "xPaddingObfsMode": true,
+      "xPaddingKey": "Hash",
+      "xPaddingHeader": "Meta",
+      "xPaddingPlacement": "cookie",
+      "xPaddingMethod": "tokenish",
+      "sessionIDPlacement": "",
+      "sessionIDKey": "",
+      "sessionIDTable": "",
+      "sessionIDLength": "",
+      "seqPlacement": "path",
+      "seqKey": "",
+      "uplinkDataPlacement": "",
+      "uplinkDataKey": "",
+      "scMaxEachPostBytes": "524288-1048576",
+      "noSSEHeader": false,
+      "scMaxBufferedPosts": 30,
+      "scStreamUpServerSecs": "20-80",
+      "serverMaxHeaderBytes": 4096,
+      "uplinkHTTPMethod": "POST",
+      "headers": {},
+      "scMinPostsIntervalMs": "77-177",
+      "uplinkChunkSize": 0,
+      "noGRPCHeader": true,
+      "xmux": {
+        "maxConcurrency": "",
+        "maxConnections": "1-3",
+        "cMaxReuseTimes": 0,
+        "hMaxRequestTimes": "300-1200",
+        "hMaxReusableSecs": "1800-3000",
+        "hKeepAlivePeriod": 0
+      },
+      "enableXmux": true
+    },
+    "security": "none",
+    "finalmask": {
+      "quicParams": {
+        "congestion": "bbr",
+        "debug": false,
+        "maxIdleTimeout": 30,
+        "keepAlivePeriod": 10,
+        "disablePathMTUDiscovery": false,
+        "maxIncomingStreams": 1024,
+        "initStreamReceiveWindow": 8388608,
+        "maxStreamReceiveWindow": 8388608,
+        "initConnectionReceiveWindow": 20971520,
+        "maxConnectionReceiveWindow": 20971520
+      }
+    },
+    "sockopt": {
+      "tcpcongestion": "bbr",
+      "trustedXForwardedFor": [
+        "X-Real-IP"
+      ],
+      "acceptProxyProtocol": false,
+      "tcpFastOpen": false,
+      "mark": 0,
+      "tproxy": "off",
+      "tcpMptcp": false,
+      "penetrate": false,
+      "domainStrategy": "AsIs",
+      "tcpMaxSeg": 0,
+      "dialerProxy": "",
+      "tcpKeepAliveInterval": 0,
+      "tcpKeepAliveIdle": 0,
+      "tcpUserTimeout": 0,
+      "V6Only": false,
+      "tcpWindowClamp": 0,
+      "interface": "",
+      "addressPortStrategy": "none",
+      "customSockopt": []
+    }
+  }
+}

@@ -1,0 +1,23 @@
+node.example.com {
+    header {
+        -Server
+        -Via
+        -X-Powered-By
+    }
+
+    root * /var/www/site
+
+    route {
+        handle /xhttp-stream* {
+            reverse_proxy localhost:8001 {
+                header_up X-Real-IP {remote_host}
+                header_up X-Forwarded-For {remote_host}
+              }
+        }
+
+        handle {
+            encode zstd gzip
+            file_server
+        }
+    }
+}
