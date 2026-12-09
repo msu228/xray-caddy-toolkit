@@ -13,9 +13,9 @@ Configuration examples and Linux maintenance tools derived from a running 3x-ui 
 | direct-xray-behind-caddy.json | direct.Caddyfile | XHTTP, TLS at Caddy |
 | grpc-reality.json | None | gRPC / REALITY |
 
-JSON files are panel-derived inbound fragments, not complete Xray configurations. Configure clients, generate keys in the panel, replace example domains and addresses, and match client transport settings. Some fields require compatible recent Xray/UwURay builds. CDN capabilities and origin TLS policies must be checked with the provider. Internal Caddy certificates require explicit trust at the origin client. The REALITY example requires a suitable target and locally assigned listen address; it cannot share the same IP and port with Caddy.
+JSON files are panel-derived inbound fragments, not complete Xray configurations. Configure clients, generate keys in the panel, replace example domains and addresses, and match client transport settings. Some fields require compatible recent Xray/UwURay builds. Internal Caddy certificates require explicit trust at the origin client.
 
-The Caddy examples overwrite X-Real-IP and X-Forwarded-For with the immediate peer address. Behind a CDN this is normally the CDN address, not the end user. Do not trust arbitrary client-supplied forwarding headers. Keep XHTTP listeners on loopback and validate the origin access policy.
+The Caddy examples overwrite X-Real-IP and X-Forwarded-For with the immediate peer address. Behind a CDN this is normally the CDN address, not peer's.
 
 ## UwURay updater
 

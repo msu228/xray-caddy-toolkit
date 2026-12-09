@@ -15,6 +15,15 @@ node.example.com {
               }
         }
 
+        handle /grpc-stream* {
+            reverse_proxy localhost:8002 {
+	        header_up X-Real-IP {remote_host}
+                header_up X-Forwarded-For {remote_host}
+                transport http {
+                    versions h2c
+                }
+            }
+        }
         handle {
             encode zstd gzip
             file_server
