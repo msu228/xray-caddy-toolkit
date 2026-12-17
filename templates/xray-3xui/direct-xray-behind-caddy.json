@@ -2,7 +2,7 @@
   "listen": "127.0.0.1",
   "port": 8001,
   "protocol": "vless",
-  "tag": "direct-xray-behind-caddy",
+  "tag": "in-8001-tcp",
   "settings": {
     "decryption": "none",
     "encryption": "none"
@@ -23,7 +23,7 @@
       "mode": "auto",
       "xPaddingBytes": "64-512",
       "xPaddingObfsMode": true,
-      "xPaddingKey": "padding",
+      "xPaddingKey": "pizda",
       "xPaddingHeader": "Referer",
       "xPaddingPlacement": "cookie",
       "xPaddingMethod": "tokenish",

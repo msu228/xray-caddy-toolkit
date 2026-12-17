@@ -1,8 +1,8 @@
 {
-  "listen": "192.0.2.10",
+  "listen": "168.113.155.75",
   "port": 443,
   "protocol": "vless",
-  "tag": "grpc-reality",
+  "tag": "n9-in-443-tcp",
   "settings": {
     "decryption": "mlkem768x25519plus.random.YOUR_GENERATED_KEY",
     "encryption": "mlkem768x25519plus.random.YOUR_GENERATED_KEY"
@@ -26,15 +26,17 @@
     "realitySettings": {
       "show": false,
       "xver": 0,
-      "target": "example.com:443",
+      "target": "vpnfinland.com:443",
       "serverNames": [
-        "example.com"
+        "vpnfinland.com"
       ],
       "privateKey": "YOUR_GENERATED_KEY",
       "minClientVer": "",
       "maxClientVer": "",
       "maxTimediff": 0,
-      "shortIds": [],
+      "shortIds": [
+        
+      ],
       "mldsa65Seed": "",
       "limitFallbackUpload": {
         "afterBytes": 0,
@@ -50,7 +52,7 @@
         "publicKey": "YOUR_GENERATED_KEY",
         "fingerprint": "safari",
         "serverName": "",
-        "spiderX": "/",
+        "spiderX": "/6T5qjuOnG2VSlMn",
         "mldsa65Verify": ""
       }
     }

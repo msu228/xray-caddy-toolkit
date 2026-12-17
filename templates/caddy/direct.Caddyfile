@@ -10,8 +10,8 @@ node.example.com {
     route {
         handle /xhttp-stream* {
             reverse_proxy localhost:8001 {
-                header_up X-Real-IP {remote_host}
-                header_up X-Forwarded-For {remote_host}
+                  header_up X-Real-IP {remote_host}  #Если в Sockopt включена передача реального IP клиента в заголовке X-Real-IP
+                  header_up X-Forwarded-For {remote_host} #Если в Sockopt включена передача реального IP клиента в любом из заголовков.
               }
         }
 
@@ -24,6 +24,7 @@ node.example.com {
                 }
             }
         }
+
         handle {
             encode zstd gzip
             file_server
